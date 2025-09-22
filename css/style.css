@@ -1,0 +1,756 @@
+/* =========================
+   Global Variables
+========================= */
+:root {
+  /* Fluid Typography */
+  --fs-body: clamp(0.95rem, 0.9rem + 0.3vw, 1.125rem);
+  --fs-h1: clamp(2rem, 1.2rem + 3vw, 3rem);
+  --fs-h2: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
+  --fs-h3: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
+
+  /* Line heights */
+  --lh-body: 1.6;
+  --lh-heading: 1.25;
+
+  /* Modular Spacing Scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Colors */
+  --color-primary: #0056b3;
+  --color-primary-dark: #004494;
+  --color-text: #222;
+  --color-muted: #444;
+  --color-light: #f7f7f7;
+  --color-bg: #fff;
+
+  /* Shadows */
+  --shadow-md: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   Reset & Base
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  color: #111;
+  margin-bottom: var(--space-sm);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+p, li, a {
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* =========================
+   Header
+========================= */
+.header {
+  background: var(--color-bg);
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: var(--space-sm) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+}
+
+/* Navigation */
+.nav-menu {
+  display: flex; /* desktop menu */
+  gap: var(--space-lg);
+  align-items: center;
+  position: relative;
+  z-index: 1001;
+}
+
+.nav-menu a {
+  font-weight: 600;
+  color: var(--color-text);
+  position: relative;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: var(--color-primary);
+  bottom: -4px;
+  left: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger for mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Hamburger animation */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile Overlay */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  opacity: 0;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+.nav-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* =========================
+   Hero Section
+========================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+  background: linear-gradient(135deg, #f9f9f9, #fff);
+}
+
+.hero-content {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero-text h1 {
+  margin-bottom: var(--space-sm);
+}
+
+.hero-text p {
+  margin-bottom: var(--space-md);
+}
+
+.hero-headshot {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+}
+
+/* =========================
+   Buttons
+========================= */
+.button-primary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: #fff; /* text color */
+  font-weight: 600;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+
+.button-primary:hover {
+  background: var(--color-primary-dark);
+  color: #fff; /* ensure text stays visible */
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   Services Highlight
+========================= */
+.services-highlight {
+  max-width: 1000px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.services-highlight ul {
+  list-style: none;
+  margin-bottom: var(--space-md);
+}
+
+.services-highlight li {
+  margin: var(--space-xs) 0;
+  font-weight: 500;
+}
+
+/* =========================
+   Insights Section
+========================= */
+.insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  max-width: 1000px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+}
+
+.insights-col ul {
+  list-style: none;
+}
+
+.insights-col li {
+  margin: var(--space-xs) 0;
+}
+
+/* =========================
+   Footer
+========================= */
+.footer {
+  background: var(--color-light);
+  text-align: center;
+  padding: var(--space-md);
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.footer a {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* =========================
+   Animations
+========================= */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideInLeft 1s ease forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideInRight 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px) {
+
+  /* Hero Section responsive */
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  /* Mobile Navigation */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100%;
+    width: 250px;
+    background: var(--color-bg);
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: 4rem 2rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    transition: right 0.4s ease;
+    display: flex;
+    z-index: 1001;
+  }
+
+  .nav-menu.open {
+    right: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   Services Page
+========================= */
+.services-section {
+  max-width: 1200px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+}
+
+.services-section h2 {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  font-size: clamp(1.75rem, 1.5rem + 2vw, 2.5rem);
+  color: var(--color-primary);
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Service Cards */
+.service-card {
+  background: #fff;
+  padding: var(--space-md);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card h3 {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text);
+  font-size: var(--fs-h3);
+}
+
+.service-card p {
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+}
+
+/* Hover Effects for Premium Feel */
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Hero Section Tweaks for Services Page */
+.hero {
+  padding: var(--space-xl) var(--space-lg);
+  background: linear-gradient(135deg, #f8f9fa, #fff);
+}
+
+/* Buttons inside hero or sections */
+.button-primary {
+  margin-top: var(--space-md);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-media {
+    margin-top: var(--space-md);
+  }
+}
+
+
+.contact-section {
+  max-width: 800px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: clamp(1.75rem, 1.5rem + 2vw, 2.5rem);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.contact-section p {
+  color: var(--color-muted);
+  line-height: var(--lh-body);
+  margin-bottom: var(--space-md);
+}
+
+/* Contact button */
+.contact-section .button-primary {
+  margin-top: var(--space-md);
+  padding: 0.75rem 1.5rem;
+}
+
+/* Optional Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: var(--fs-body);
+  width: 100%;
+}
+
+.contact-form button {
+  align-self: flex-start;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact-section {
+    padding: var(--space-md);
+    margin: var(--space-lg);
+  }
+}
+
+/* =========================
+   Animations (reusable for contact page)
+========================= */
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideInLeft 0.8s ease forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideInRight 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   Privacy Policy page
+========================= */
+.policy-section {
+  max-width: 1000px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  background: #fff; /* optional card-like background */
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  line-height: var(--lh-body);
+}
+
+.policy-section h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.policy-section p {
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+}
+
+/* Add animations */
+.policy-section .slide-left,
+.policy-section .slide-right {
+  opacity: 0;
+  transform: translateX(-30px); /* left by default */
+  animation: slideInLeft 1s ease forwards;
+}
+
+.policy-section .slide-right {
+  transform: translateX(30px);
+  animation: slideInRight 1s ease forwards;
+}
+
+/* Ensure responsive layout */
+@media (max-width: 900px) {
+  .policy-section {
+    padding: var(--space-md);
+    margin: var(--space-lg) auto;
+  }
+
+  .policy-section .slide-left,
+  .policy-section .slide-right {
+    transform: translateX(0);
+    text-align: left;
+  }
+}
+
+
+/* =========================
+   Terms & Policy Section
+========================= */
+.policy-section {
+  max-width: 1000px;
+  margin: var(--space-xl) auto;
+  padding: var(--space-lg);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  line-height: var(--lh-body);
+}
+
+.policy-section h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+.policy-section p {
+  margin-bottom: var(--space-md);
+  color: var(--color-muted);
+}
+
+/* Animations for section */
+.policy-section .fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.policy-section .slide-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideInLeft 1s ease forwards;
+}
+
+.policy-section .slide-right {
+  opacity: 0;
+  transform: translateX(30px);
+  animation: slideInRight 1s ease forwards;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .policy-section {
+    padding: var(--space-md);
+    margin: var(--space-lg) auto;
+  }
+}
+/* Fade-in + Slide Animations */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideUp 0.8s ease forwards;
+}
+
+.slide-down {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideDown 0.8s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Premium hero layout */
+.hero-premium {
+  background-color: #f9f9f9; /* soft neutral background */
+  padding: 100px 20px;
+}
+
+.hero-content.premium-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-logo img.logo-hero {
+  max-width: 150px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hero-text {
+  flex: 1;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.hero-text p {
+  font-size: 1.125rem;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Keep your original button color and style */
+.button-primary {
+  padding: 14px 28px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Hero headshot styling */
+.hero-media img.hero-headshot {
+  max-width: 200px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+
+/* Responsive for mobile */
+@media (max-width: 1024px) {
+  .hero-content.premium-layout {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-logo img.logo-hero {
+    max-width: 120px;
+  }
+
+  .hero-media img.hero-headshot {
+    max-width: 160px;
+  }
+}
